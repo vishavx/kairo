@@ -1,0 +1,28 @@
+fastapi
+uvicorn
+sqlalchemy
+httpx
+psycopg2-binary
+pgvector
+python-dotenv
+
+
+# LangChain Core
+langchain
+langchain-core
+langchain_community
+
+# OpenAI Integration
+langchain-openai
+openai
+
+# Hugging Face Integration
+langchain-huggingface
+transformers
+huggingface-hub
+
+
+pydantic
+scikit-learn
+numpy
+logging
