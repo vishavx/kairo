@@ -31,9 +31,12 @@ async def process_whatsapp_message(body: dict):
     """
     Entry point for WhatsApp webhook POST.
     """
+    print("===== WEBHOOK POST RECEIVED =====")
+    print("Full body:", body)
 
     try:
         value = body["entry"][0]["changes"][0]["value"]
+        print("Extracted value:", value)
 
         if "messages" not in value:
             return
@@ -42,11 +45,12 @@ async def process_whatsapp_message(body: dict):
         wa_id = message["from"]   # <-- THIS IS PHONE NUMBER
         user_text = message["text"]["body"]
 
-    except Exception:
+    except Exception as e:
+        print("Error parsing webhook:", str(e))
         return
 
     db: Session = SessionLocal()
-
+    print("Proceeding to DB logic...")
     try:
         # ─────────────────────────────
         # 1 GET OR CREATE USER
@@ -124,6 +128,8 @@ async def send_whatsapp_message(
     Sends a WhatsApp text message using Meta Graph API.
     Non-blocking. Production safe.
     """
+    print("Sending WhatsApp reply to:", wa_id)
+    print("Message content:", message)
 
     if not WHATSAPP_ACCESS_TOKEN or not PHONE_NUMBER_ID:
         logger.error("WhatsApp credentials missing in environment variables.")
@@ -150,6 +156,8 @@ async def send_whatsapp_message(
                 headers=headers,
                 json=payload
             )
+        print("WhatsApp API status:", response.status_code)
+        print("WhatsApp API response:", response.text)
 
         if response.status_code != 200:
             logger.error(
