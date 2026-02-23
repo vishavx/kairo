@@ -55,11 +55,15 @@ async def process_whatsapp_message(body: dict):
         # ─────────────────────────────
         # 1 GET OR CREATE USER
         # ─────────────────────────────
+        print("Creating or fetching user...")
         user = get_or_create_user(db, external_id=wa_id)
+        print("User fetched:", user.id)
 
         user_id = user.id  # ← UUID
         # session_id = f"{user_id}_S1"  
         state = get_or_create_state(db, user_id)
+        print("State loaded. Message count:", state.message_count)
+
         now = datetime.utcnow()
         if (
             state.last_message_time
@@ -68,7 +72,6 @@ async def process_whatsapp_message(body: dict):
             state.session_number += 1
             state.message_count = 0
             state.last_intensity = 0.0
-
 
         session_id = f"{user_id}_S{state.session_number}"
 
@@ -88,6 +91,7 @@ async def process_whatsapp_message(body: dict):
         # ─────────────────────────────
         # 3 CALL CORE HANDLER
         # ─────────────────────────────
+        print("Calling handle_user_message...")
         result = handle_user_message(
             db=db,
             user_id=user_id,  
@@ -100,6 +104,7 @@ async def process_whatsapp_message(body: dict):
         )
 
         response_text = result["response"]
+        print("response_text content:", response_text)
         await send_whatsapp_message(
             wa_id=wa_id,
             message=response_text
