@@ -49,9 +49,11 @@ async def process_whatsapp_message(body: dict):
         print("Error parsing webhook:", str(e))
         return
 
-    db: Session = SessionLocal()
     print("Proceeding to DB logic...")
+    
     try:
+        db: Session = SessionLocal()
+        print("DB session created")
         # ─────────────────────────────
         # 1 GET OR CREATE USER
         # ─────────────────────────────
