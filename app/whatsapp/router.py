@@ -41,3 +41,12 @@ async def receive_message(request: Request):
 
     # Always return 200 OK
     return {"status": "ok"}
+
+@router.get("/init-db")
+def init_db():
+    from app.db.models import Base
+    from app.db.session import engine
+    import app.db.models  # ensure models registered
+
+    Base.metadata.create_all(bind=engine)
+    return {"status": "tables created"}
