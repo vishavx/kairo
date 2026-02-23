@@ -37,7 +37,7 @@ async def receive_message(request: Request):
         await process_whatsapp_message(body)
 
     except Exception as e:
-        logger.exception("Webhook processing error")
+        logger.exception("Webhook processing error",repr(e))
 
     # Always return 200 OK
     return {"status": "ok"}
