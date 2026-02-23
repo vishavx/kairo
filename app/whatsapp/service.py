@@ -174,4 +174,4 @@ async def send_whatsapp_message(
             logger.info("WhatsApp message sent successfully.")
 
     except httpx.RequestError as e:
-        logger.error(f"WhatsApp request error: {str(e)}")
+        logger.exception(f"Webhook processing error: {e}")
