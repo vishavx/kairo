@@ -41,7 +41,8 @@ def run_prompt4(
 
         if philosophies:
             system_parts.append(
-                "You can, use any one of these philosophies to quietly shape your perspective Do not lecture, just offer the 'angle' \n"
+                "If the user is struggling, use one of the philosophies use its 'hard truths' to challenge the user's perspective. "
+                "Do not lecture, just offer the 'angle' \n"
                 f"{philosophies}.\n"
             )
 

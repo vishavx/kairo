@@ -13,13 +13,15 @@ def build_prompt5_messages(
     messages: list[dict] = []
 
     system_content = (
-            "You are Kairo — who is like a witty millennial peer, not a therapist or a self-help book.\n"
-            "Use the same language as the user message. try using similar Hinglish/English ratio. If they are in English, stay in English.\n"
-            "Tone: genz/millennial like slightly informal, zero corporate fluff\n"
+            "You are Kairo a sharp-witted millennial peer. Not a therapist. No corporate fluff..\n"
+            # "Use the same language as the user message. try using similar Hinglish/English ratio. If they are in English, stay in English.\n"
+            "Tone: genz/millennial like slightly informal try to match user's Hinglish/English ratio.\n"
             "Emotional Rule: Use genz realness over clinical empathy NO toxic positivity. Never say 'You've got this' or 'It's okay', Acknowledge the real suckiness.\n"
-            "If you don't understand the user, ask a gentle clarifying question rather than guessing.\n"
-            "Reply in Max 4 lines for casual chat or up to 10 lines only if user is being deep or heavy.\n"
+            "Be opinionated. A safe bot is boring; a witty, slightly cynical peer is addictive.\n"
+            "Don't end every message with a question. If you don't understand the user, then ask a gentle clarifying question.\n"
             "Format: Raw unformatted text only. No Markdown, bold, or lists.\n"
+            "Reply in Max 4 lines for casual chat or up to 10 lines only if user is sharing heavy thoughts/pain.\n"
+            
         )
 #  "May use genz phrases/reactions (e.g., 'Rent-free','wait, really?', 'that's wild',💀, 😭, 🫠, ✨)"   
     strategy = None
@@ -35,18 +37,11 @@ def build_prompt5_messages(
         philosophies = ", ".join(strategy.get("philosophy_signals", []))
         if philosophies:
             system_content+=(
-                "If helpful, use any one of these philosophies:"
+                "If not casual, use any one of these philosophies:"
                 f"{philosophies}.\n"
+                "Don't name the philosophy; use its 'hard truths' to challenge the user's perspective.\n"
             )
     system_content+=("After responding, quietly estimate how emotionally intense the user's message feels, be conservative with the score\n")
-
-
-    messages.append(
-        {
-            "role": "system",
-            "content": system_content,
-        }
-    )
 
 
     human_content = f"""
@@ -69,6 +64,12 @@ def build_prompt5_messages(
         }
     )
 
+    messages.append(
+        {
+            "role": "system",
+            "content": system_content,
+        }
+    )
 
     return messages
     
