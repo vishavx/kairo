@@ -10,6 +10,9 @@ from app.db.repositories.working_memory_repo import get_working_memory
 from app.db.repositories.semantic_memory_repo import get_semantic_memory
 from app.db.repositories.session_history_repo import get_or_create_state
 from core.handler import handle_user_message
+from app.whatsapp.razorpay import create_subscription_for_user
+
+FREE_LIMIT = 10
 
 
 WHATSAPP_ACCESS_TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN")
@@ -65,6 +68,28 @@ async def process_whatsapp_message(body: dict):
         # session_id = f"{user_id}_S1"  
         state = get_or_create_state(db, user_id)
         print("State loaded. Message count:", state.message_count)
+
+        if not state.is_paid and state.total_messages >= FREE_LIMIT:
+
+            if not state.paywall_sent:
+
+                subscription = create_subscription_for_user(wa_id)
+
+                payment_link = subscription["short_url"]
+
+                await send_whatsapp_message(
+                    wa_id=wa_id,
+                    message=(
+                        "You've reached your free limit 💛\n\n"
+                        "Unlock premium here:\n"
+                        f"{payment_link}"
+                    ),
+                )
+
+                state.paywall_sent = True
+                db.commit()
+
+            return
 
         now = datetime.utcnow()
         if (

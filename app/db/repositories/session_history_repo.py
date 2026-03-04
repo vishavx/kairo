@@ -193,8 +193,12 @@ def get_recent_session_history(
 
 
 
-def get_or_create_state(db: Session, user_id):
-    state = db.query(ConversationState).filter_by(user_id=user_id).first()
+def get_or_create_state(db: Session, user_id) -> ConversationState:
+    state: ConversationState | None = (
+        db.query(ConversationState)
+        .filter_by(user_id=user_id)
+        .first()
+    )
 
     if state:
         return state

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, DateTime, ForeignKey, Text, Integer, Float
+from sqlalchemy import Column, String, DateTime, ForeignKey, Text, Integer, Float, Boolean
 
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import declarative_base
@@ -84,3 +84,5 @@ class ConversationState(Base):
     last_intensity = Column(Float, default=0.0)
     last_message_time = Column(DateTime, nullable=True)
     updated_at = Column(DateTime, default=datetime.utcnow)
+    is_paid = Column(Boolean, default=False)
+    paywall_sent = Column(Boolean, default=False)
