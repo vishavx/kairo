@@ -80,12 +80,12 @@ async def process_whatsapp_message(body: dict):
                 await send_whatsapp_message(
                     wa_id=wa_id,
                     message=(
-                        "You've reached your free limit 💛\n\n"
-                        "Unlock premium here:\n"
+                        "I’m enjoying this conversation. Unfortunately my cloud bill is enjoying it too.\n\n"
+                        "Unlock premium you get me for a whole month. No limits, just deep talks.\n"
                         f"{payment_link}"
                     ),
                 )
-
+                # I’d love to keep this deep dive going, but my server bills are as real as my perspective.
                 state.paywall_sent = True
                 db.commit()
 
